@@ -1,0 +1,17 @@
+<app-modal-base titulo="Eliminar producto" (cerrar)="cerrar.emit()">
+  <div body>
+    @if (error(); as mensajeError) {
+      <app-error-message [mensaje]="mensajeError" />
+    }
+    <p>
+      ¿Seguro que deseas eliminar <strong>{{ producto().nombre }}</strong>? Esta acción no se puede deshacer.
+    </p>
+  </div>
+
+  <div footer>
+    <button type="button" class="btn btn-secondary" (click)="cerrar.emit()">Cancelar</button>
+    <button type="button" class="btn btn-danger" [disabled]="store.guardando()" (click)="confirmar()">
+      Eliminar
+    </button>
+  </div>
+</app-modal-base>

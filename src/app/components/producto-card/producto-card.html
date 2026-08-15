@@ -1,0 +1,36 @@
+<div class="card h-100 position-relative">
+  @if (producto().enOferta) {
+    <span class="badge bg-danger position-absolute m-2">Oferta</span>
+  }
+
+  <img [src]="producto().imagen" class="card-img-top" [alt]="producto().nombre">
+
+  <div class="card-body d-flex flex-column">
+    <h3 class="card-title fs-5">{{ producto().nombre }}</h3>
+    <p class="card-text">{{ producto().descripcion }}</p>
+    <p class="text-muted small">{{ producto().categoriaNombre }}</p>
+
+    <p class="fw-bold mt-auto">
+      @if (producto().enOferta) {
+        <span class="text-danger">Q {{ producto().precioOferta | number: '1.2-2' }}</span>
+        <small class="text-muted text-decoration-line-through ms-2">
+          Q {{ producto().precio | number: '1.2-2' }}
+        </small>
+      } @else {
+        Q {{ producto().precio | number: '1.2-2' }}
+      }
+    </p>
+
+    <div class="btn-group" role="group" [attr.aria-label]="'Acciones para ' + producto().nombre">
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="verDetalle.emit(producto())">
+        Ver detalle
+      </button>
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="editar.emit(producto())">
+        Editar
+      </button>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="eliminar.emit(producto())">
+        Eliminar
+      </button>
+    </div>
+  </div>
+</div>

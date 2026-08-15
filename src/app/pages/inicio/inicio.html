@@ -1,0 +1,44 @@
+<app-navbar />
+
+<div class="container py-4">
+  <app-carrusel />
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fs-4 m-0">Productos</h2>
+    <button type="button" class="btn btn-dark" (click)="abrirCrear()">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      Nuevo producto
+    </button>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-3">
+      <app-buscador />
+      <app-categoria-filtro />
+    </div>
+
+    <div class="col-sm-9">
+      <app-producto-grid
+        (verDetalle)="abrirDetalle($event)"
+        (editar)="abrirEditar($event)"
+        (eliminar)="abrirEliminar($event)"
+      />
+    </div>
+  </div>
+</div>
+
+<footer class="text-center py-3 mt-4 text-muted">
+  <p class="mb-0">Diseñado por: ERICK ROLANDO RAMAZZINI MURALLES - 1890-23-15896</p>
+</footer>
+
+@if (modalActivo() === 'detalle' && productoSeleccionado(); as producto) {
+  <app-producto-detalle-modal [productoId]="producto.id" (cerrar)="cerrarModal()" />
+}
+
+@if (modalActivo() === 'crear' || modalActivo() === 'editar') {
+  <app-producto-form-modal [producto]="productoSeleccionado()" (cerrar)="cerrarModal()" />
+}
+
+@if (modalActivo() === 'eliminar' && productoSeleccionado(); as producto) {
+  <app-confirmar-eliminar-modal [producto]="producto" (cerrar)="cerrarModal()" />
+}

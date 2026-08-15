@@ -1,0 +1,27 @@
+<div class="modal d-block" role="presentation" (click)="cerrar.emit()">
+  <div
+    #dialogo
+    class="modal-dialog"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="tituloId"
+    tabindex="-1"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" [id]="tituloId">{{ titulo() }}</h2>
+        <button type="button" class="btn-close" aria-label="Cerrar" (click)="cerrar.emit()"></button>
+      </div>
+
+      <div class="modal-body">
+        <ng-content select="[body]" />
+      </div>
+
+      <div class="modal-footer">
+        <ng-content select="[footer]" />
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop show"></div>

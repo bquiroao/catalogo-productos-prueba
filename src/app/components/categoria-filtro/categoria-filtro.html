@@ -1,0 +1,38 @@
+<nav aria-label="Filtrar por categoría">
+  <div class="list-group mb-3">
+    <button
+      type="button"
+      class="list-group-item list-group-item-action"
+      [class.active]="store.categoriaId() === null"
+      [attr.aria-pressed]="store.categoriaId() === null"
+      (click)="store.establecerCategoria(null)"
+    >
+      Todas las categorías
+    </button>
+
+    @for (categoria of store.categorias(); track categoria.id) {
+      <button
+        type="button"
+        class="list-group-item list-group-item-action"
+        [class.active]="store.categoriaId() === categoria.id"
+        [attr.aria-pressed]="store.categoriaId() === categoria.id"
+        (click)="store.establecerCategoria(categoria.id)"
+      >
+        {{ categoria.nombre }}
+      </button>
+    }
+  </div>
+</nav>
+
+<div class="form-check mb-3">
+  <input
+    type="checkbox"
+    id="filtroOferta"
+    class="form-check-input"
+    [checked]="store.soloOferta()"
+    (change)="onSoloOfertaChange($event)"
+  >
+  <label class="form-check-label" for="filtroOferta">
+    Solo productos en oferta
+  </label>
+</div>

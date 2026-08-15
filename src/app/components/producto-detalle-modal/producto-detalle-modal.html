@@ -1,0 +1,34 @@
+<app-modal-base titulo="Detalle del producto" (cerrar)="cerrar.emit()">
+  <div body>
+    @if (cargando()) {
+      <app-loader mensaje="Cargando detalle..." />
+    } @else if (error(); as mensajeError) {
+      <app-error-message [mensaje]="mensajeError" />
+    } @else if (producto(); as producto) {
+      <div class="row g-3">
+        <div class="col-sm-5">
+          <img [src]="producto.imagen" [alt]="producto.nombre" class="img-fluid rounded">
+        </div>
+        <div class="col-sm-7">
+          <h3 class="fs-5">{{ producto.nombre }}</h3>
+          <p class="text-muted">{{ producto.categoriaNombre }}</p>
+          <p>{{ producto.descripcion }}</p>
+          <p class="fw-bold">
+            @if (producto.enOferta) {
+              <span class="text-danger">Q {{ producto.precioOferta | number: '1.2-2' }}</span>
+              <small class="text-muted text-decoration-line-through ms-2">
+                Q {{ producto.precio | number: '1.2-2' }}
+              </small>
+            } @else {
+              Q {{ producto.precio | number: '1.2-2' }}
+            }
+          </p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div footer>
+    <button type="button" class="btn btn-secondary" (click)="cerrar.emit()">Cerrar</button>
+  </div>
+</app-modal-base>

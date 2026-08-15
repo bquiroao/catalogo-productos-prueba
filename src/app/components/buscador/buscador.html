@@ -1,0 +1,11 @@
+<div class="mb-3">
+  <label for="buscadorProductos" class="form-label visually-hidden">Buscar productos por nombre</label>
+  <input
+    id="buscadorProductos"
+    type="search"
+    class="form-control"
+    placeholder="Buscar por nombre..."
+    [value]="store.busqueda()"
+    (input)="onBusquedaChange($event)"
+  >
+</div>

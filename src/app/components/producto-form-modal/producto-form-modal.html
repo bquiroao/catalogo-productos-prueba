@@ -1,0 +1,77 @@
+<app-modal-base [titulo]="producto() ? 'Editar producto' : 'Nuevo producto'" (cerrar)="cerrar.emit()">
+  <form body [formGroup]="form" novalidate>
+    @if (guardarError(); as mensajeError) {
+      <app-error-message [mensaje]="mensajeError" />
+    }
+
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <label for="campoId" class="form-label">Id</label>
+        <input id="campoId" type="number" class="form-control" formControlName="id">
+      </div>
+
+      <div class="col-sm-6">
+        <label for="campoCategoriaSeleccion" class="form-label">Categoría</label>
+        <select id="campoCategoriaSeleccion" class="form-select" formControlName="categoriaSeleccion">
+          @for (categoria of categorias(); track categoria.id) {
+            <option [value]="categoria.id">{{ categoria.nombre }}</option>
+          }
+          <option value="nueva">+ Nueva categoría</option>
+        </select>
+      </div>
+
+      <div class="col-12">
+        <label for="campoNombre" class="form-label">Nombre</label>
+        <input id="campoNombre" type="text" class="form-control" formControlName="nombre">
+        @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
+          <div class="text-danger small">El nombre es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12">
+        <label for="campoDescripcion" class="form-label">Descripción</label>
+        <textarea id="campoDescripcion" class="form-control" formControlName="descripcion" rows="2"></textarea>
+      </div>
+
+      <div class="col-12">
+        <label for="campoImagen" class="form-label">URL de la imagen</label>
+        <input id="campoImagen" type="text" class="form-control" formControlName="imagen">
+      </div>
+
+      <div class="col-sm-6">
+        <label for="campoPrecio" class="form-label">Precio</label>
+        <input id="campoPrecio" type="number" step="0.01" class="form-control" formControlName="precio">
+      </div>
+
+      <div class="col-sm-6">
+        <label for="campoPrecioOferta" class="form-label">Precio de oferta</label>
+        <input id="campoPrecioOferta" type="number" step="0.01" class="form-control" formControlName="precioOferta">
+      </div>
+
+      @if (form.controls.categoriaSeleccion.value === 'nueva') {
+        <div class="col-sm-6">
+          <label for="campoCategoriaId" class="form-label">Id de categoría</label>
+          <input id="campoCategoriaId" type="number" class="form-control" formControlName="categoriaId">
+        </div>
+        <div class="col-sm-6">
+          <label for="campoCategoriaNombre" class="form-label">Nombre de categoría</label>
+          <input id="campoCategoriaNombre" type="text" class="form-control" formControlName="categoriaNombre">
+        </div>
+      }
+
+      <div class="col-12">
+        <div class="form-check">
+          <input id="campoEnOferta" type="checkbox" class="form-check-input" formControlName="enOferta">
+          <label for="campoEnOferta" class="form-check-label">Producto en oferta</label>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div footer>
+    <button type="button" class="btn btn-secondary" (click)="cerrar.emit()">Cancelar</button>
+    <button type="button" class="btn btn-dark" [disabled]="store.guardando()" (click)="guardar()">
+      Guardar
+    </button>
+  </div>
+</app-modal-base>

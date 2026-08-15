@@ -1,0 +1,26 @@
+<div id="carouselTienda" class="carousel slide mb-4" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    @for (banner of banners; track banner.id; let primero = $first) {
+      <div class="carousel-item" [class.active]="primero">
+        <img
+          [ngSrc]="banner.url"
+          width="1200"
+          height="400"
+          [priority]="primero"
+          class="d-block w-100"
+          style="height: auto"
+          [alt]="banner.alt"
+        >
+      </div>
+    }
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselTienda" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselTienda" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
